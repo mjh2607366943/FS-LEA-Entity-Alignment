@@ -4,12 +4,14 @@ Jiahao Miao confirmed authorship/release authority for the specified original co
 
 ## MIT software
 
-The MIT License in [LICENSE-MIT.txt](LICENSE-MIT.txt) applies only to these four Python files:
+The MIT License in [LICENSE-MIT.txt](LICENSE-MIT.txt) applies to the following six Python paths: the four originally approved files, the explicitly approved new driver, and the historical-function excerpt retaining its MIT source grant:
 
 - method_source/controlled_revision_20261104/scripts/controlled.py
 - method_source/controlled_revision_20261104/stage3_20261105/scripts/pipeline.py
 - numerical_verification/verify_saved_results.py
 - numerical_verification/numerical_results/verify_rank_metrics.py
+- offline_retrieval/replay_embeddings.py
+- offline_retrieval/historical_rank_function.py
 
 ## CC BY 4.0 numerical data
 
@@ -28,4 +30,9 @@ No blanket MIT or CC BY grant is made for the remaining documentation, configura
 
 Only controlled.py and pipeline.py are supplied as method-core source. The five other identified production modules and the optional historical v22 report are not included. Their omission is unchanged. Exact final v2.3 execution, resources and historical state are not bundled, so source access is not a complete end-to-end reproduction claim.
 
-The numerical sub-bundle retains its original pre-release documentation and hashes verbatim for integrity. Historical permission-pending statements in preserved numerical or dependency notes do not override the current explicit rights-holder grants to the eight listed code/data files. Other third-party access and reproduction limitations remain applicable. Repository visibility alone does not extend any grant to excluded material.
+Previous numerical documentation is preserved outside this release for audit. Current-facing notes now reflect the existing explicit code/data grants. Documentation/checksums have changed, while frozen code, configurations and numerical data remain unchanged. No excluded-resource permission is implied.
+
+
+## Release adaptation and additional sources
+
+The exact historical rank-function text has its existing MIT origin in controlled.py; copying it into an adapter does not invalidate that grant. Keep the original MIT notice and attribution. This does not assign MIT to other unlisted files. The author explicitly approved MIT for offline_retrieval/replay_embeddings.py in this publication task. Its MIT notice is Copyright (c) 2026 Jiahao Miao. The extracted historical_rank_function.py retains its existing MIT origin. No extra historical executor or data grant is implied. Extra historical executor bodies are not distributed here pending their actual author/contributor release scope. Real embeddings, IDs, raw profiles/prompts/responses remain excluded. New documents do not extend CC BY4.0 to additional data.

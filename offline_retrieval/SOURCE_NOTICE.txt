@@ -1,0 +1,1 @@
+Copyright (c) 2026 Jiahao Miao. MIT terms: ../LICENSE-MIT.txt. historical_rank_function.py extracts unchanged logic from the already MIT-licensed controlled.py. replay_embeddings.py is new release-adaptation code explicitly approved for MIT by the author. This does not grant licences for extra historical executors, embeddings or other excluded materials.

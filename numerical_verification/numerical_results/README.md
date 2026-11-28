@@ -1,11 +1,9 @@
-# Frozen FS LEA numerical results for review
+# Controlled numerical results
 
-This local reviewer-preview material contains all 24 controlled runs and 4,008 per-query gold ranks, with source and gold-target identifiers replaced consistently by opaque Q/T labels. No rank is changed or omitted. The identity mapping remains private and is not bundled. This is a data-format derivative of already completed results, not new generation, encoding, retrieval, training or significance testing.
+All24 controlled runs and4008 per-query gold ranks are retained unchanged. Q/T labels are anonymous evaluation identifiers, not training inputs or an independently cleared real-ID map. The four numerical files licensed underCC BY4.0 are explicitly listed in ../../RIGHTS_AND_SCOPE.md; the verification Python program is within the four-file MIT scope. Other files receive no blanket licence extension.
 
-Run with Python 3.10+ and the standard library only:
+With Python3.10+ standard library, from this directory run:
 
-    python -I -B verify_rank_metrics.py
+    python3 -I -B verify_rank_metrics.py
 
-The check validates file hashes, 24 runs, 167 unique query/gold-target identities per run, a shared gold mapping, ranks in 1..167, and all four percentage metrics against retained full-precision results. It does not run bootstrap or select favorable outcomes. No environment variable, credential, network connection or third-party package is read. Original file digests permit a separately authorized holder to check source identity.
-
-This bundle does NOT reproduce text generation, encoder inference, SVD or retrieval from benchmark inputs. It does not bind opaque identifiers back to original entities for an external reviewer. Complete implementation, benchmark access, cache and model provenance remain separate unresolved requirements. No public repository, DOI, blanket licence for third-party assets, or journal policy compliance is asserted. Preparation for local author/advisor review is authorized by the user; this file does not certify institutional ownership of legacy source code or publish any asset.
+The retained checker validates file digests, shared identities, saved ranks,24 runs and their metrics; it does not reconstruct LLM generation, encoding or entity retrieval. Current public baseline is commit b6ccb9cedf4f0d0ecdef442ef632e647c1a40ba0; current documentation/checksums differ from that baseline. Refer to ../../README.md for internal24-run embedding replay and remaining external-input limitations.

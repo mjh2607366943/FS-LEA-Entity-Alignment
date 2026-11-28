@@ -1,43 +1,54 @@
-# FS-LEA: method-core source and saved-result verification
+# FS-LEA code and controlled-result reproduction
 
-FS-LEA studies training-derived entity context for description-based entity retrieval within the LEA framework. This repository includes historical method-core source and numerical verification of the completed DOREMUS controlled experiment. The full final v2.3 executor is not provided.
+## Description and directory
 
-## Start here
+FS-LEA studies training-derived entity context within the LEA description-based entity retrieval framework. `method_source/` contains the two actual historical core modules controlled.py and pipeline.py. `config/` and `numerical_verification/config/` record the experiment. `numerical_verification/` contains 24 completed runs, 4,008 pseudonymized ranks and two independent arithmetic checkers. `offline_retrieval/` adds a clearly labelled release adaptation for replaying saved embeddings using the exact historical rank_embeddings function; it is not the original final v2.3 executor.
 
-| Item | Location |
-|---|---|
-| Two numerical verifiers | [primary checker](numerical_verification/verify_saved_results.py), [independent checker](numerical_verification/numerical_results/verify_rank_metrics.py) |
-| All 24 run results | [Supplemental Data S1](numerical_verification/numerical_results/Supplemental_Data_S1.csv) |
-| Group means and sample SD | [Supplemental Data S2](numerical_verification/numerical_results/Supplemental_Data_S2.csv) |
-| 4,008 saved, pseudonymized ranks | [rank CSV](numerical_verification/numerical_results/controlled_per_query_ranks_pseudonymized.csv) |
-| Scientific settings and run identities | [scientific config](numerical_verification/config/scientific_config.json), [run manifest](config/RUN_MANIFEST.json) |
-| Method-core source | [controlled.py and pipeline.py](method_source/README.md); [source status](docs/METHOD_SOURCE_STATUS.md) |
-| Test-link use and evaluation boundaries | [protocol note](docs/TEST_LINKS_USAGE.md) |
-| Third-party inputs | [sources and restrictions](docs/THIRD_PARTY_RESOURCES.md) |
-| Reproducibility scope | [levels and input/output schema](docs/REPRODUCIBILITY.md) |
+The public baseline is https://github.com/mjh2607366943/FS-LEA-Entity-Alignment at commit b6ccb9cedf4f0d0ecdef442ef632e647c1a40ba0. This source tree extends that baseline with documentation and an offline release adapter; the file manifest defines its current contents.
 
-## Verify offline
+## Data and reproduction levels
 
-Python 3.10+ and its standard library suffice. No pip installation, network, credentials, GPU, encoder or LLM is needed. From this directory:
+24 controlled DOREMUS runs evaluate the same 167 source queries against 167 fixed target candidates. A/B have three repeats each; C/D each have three support sets and three generations per set. The 4,008 observations are repeated query outcomes, not independent entities. No raw profiles, complete prompts/responses, private entity map, embeddings or model weights are distributed here.
+
+L1 saved ranks to metrics: PASS, runnable from included data. L2 saved embeddings to SVD/retrieval: PASS INTERNALLY THIS ROUND for all 24 runs, but PUBLIC DELIVERY PARTIAL because the real embeddings and identity mappings are not distributed. L3 descriptions to embeddings and L4 generation-to-retrieval: UNAVAILABLE from this package and not executed this round. No new LLM/API calls, model loading, training or description generation occurred.
+
+## Requirements
+
+L1: Python3.10+ and standard library only. L2: Python plus NumPy. This round used existing NumPy1.26.4, single BLAS thread; the historical run recorded NumPy2.2.5. No dependency installation is required or authorized. Scores are not claimed bitwise identical. The measured maximum absolute error 7.152557373046875e-7 refers ONLY to correct-target scores; no error bound for all similarity-matrix entries was established. L2 acceptance was fixed before execution: ranks/Top1 exact; metric absolute error <=1e-10; gold-score error <=1e-5, following the existing prior local replay tolerance. No tolerance was changed after results.
+
+## Usage and implementation steps
+
+Extract to an unused folder. Run these from its root:
 
 ```bash
-python3 -m venv --without-pip /tmp/fslea-verification-v1
-/tmp/fslea-verification-v1/bin/python -I -B numerical_verification/verify_saved_results.py --output /tmp/fslea-verified-metrics.json
-/tmp/fslea-verification-v1/bin/python -I -B numerical_verification/numerical_results/verify_rank_metrics.py
+python3 -I -B numerical_verification/verify_saved_results.py --output /tmp/fslea-verified-metrics.json
+python3 -I -B numerical_verification/numerical_results/verify_rank_metrics.py
 ```
 
-Choose an unused environment path if that path already exists. Both checkers must report PASS. The first verifies hashes, per-run Hits@1/5/10 and MRR, group means and sample SD (ddof=1). The second independently checks the saved ranks and metrics. They do not regenerate predictions or rerun significance tests.
+Both commands PASSED THIS ROUND on all24 runs and4008 ranks. Use an unused output path. No network or models are needed. Results are recomputed Hits@1/5/10, MRR and saved group summaries; no significance tests are rerun.
 
-## Scope
+For permission-cleared original run inputs ONLY, a release adapter is provided:
 
-**Level 1 PASS; Level 2 PARTIAL (internal evidence only); Levels 3/4 UNAVAILABLE.** Only Level 1 is executable using this release. The ranks are evaluation derivatives, not training inputs; 4,008 rows are repeated observations of 167 queries, not independent datasets. The experiment has A/B: 3 runs each, C/D: 9 runs each. No result has been selected or changed.
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B offline_retrieval/replay_embeddings.py --run-dir /PATH/TO/ORIGINAL/A_r1 --output /PATH/TO/NEW/A_r1
+```
 
-Historical controlled.py and pipeline.py are provided in method_source with original/candidate hashes and documented path redaction. They expose support construction, prompting, encoding interfaces and SVD/rank arithmetic. The final v2.3 generation/recovery executor and its supporting modules remain excluded. Static source inspection does not reproduce the full pipeline. Benchmark files, original entity mappings, profiles, full prompts/responses, embeddings and weights are excluded.
+The command pattern PASSED THIS ROUND using the original local run directories, first A_r1, then all24 in frozen manifest order. The example placeholder paths themselves have not been executed. Input requires `embedding.npy` (334x1024 float32) and `entity_order.json` (source167 then target167, entries kg/entity_id/test_index). Existing output directories are rejected. Outputs: per_query.json and metrics.json. The driver blocks socket operations before importing NumPy. It imports no generation or encoder implementation. Original Unicode target IDs are retained internally so exact tie ordering is preserved. No anonymously remapped embedding package is claimed or supplied.
 
-The two method-core source files and saved-result verification materials are included in this repository. The four specified Python files are licensed under MIT, and the four specified numerical-result files under CC BY 4.0, with copyright/attribution to Jiahao Miao. No licence is extended to excluded third-party resources. See [rights and scope](RIGHTS_AND_SCOPE.md). The numerical sub-bundle retains its original documentation and checksums unchanged; its references to local preparation are historical status notes, not new paper-approval requirements.
+`historical_rank_function.py` extracts the actual historical function unchanged. It uses joint SVD with256 retained dimensions, L2 normalization, inner products and NumPy lexsort by descending score then target ID. Correct-target position follows the original paired side order, so original IDs/order must be rights-cleared and unchanged. A pre-existing saved-rank file is not a substitute for input identity binding. See VERIFIED_REPLAY_SUMMARY.csv for differences. This is re-performing retrieval from old embeddings, not end-to-end regeneration.
 
-The third-party standardized datasets, exact local encoder snapshot/patches and any separately authorized API access must be obtained externally; see method_source/DEPENDENCIES.md. Do not run historical provider entry points as a verification test.
+## Methodology
 
-## Licences
+Historical code loads entity profiles, selects three pairs from the training split, constructs paired profile banks and optional explicit mappings, generates/caches descriptions, encodes text, fits per-run joint SVD and ranks a fixed pool. The released source still contains historical API functions; do not run them for offline verification. Missing final executor and original resource layout mean the archived core modules are not a portable full-system CLI. No freeze check was removed to imply otherwise.
 
-[MIT software licence](LICENSE-MIT.txt) and [CC BY 4.0 numerical-data licence](LICENSE-DATA-CC-BY-4.0.txt) have distinct scopes. The exact file lists are in [RIGHTS_AND_SCOPE.md](RIGHTS_AND_SCOPE.md); these licences do not automatically cover other files or third-party resources.
+## Resource preparation and sources
+
+DOREMUS: https://github.com/DOREMUS-ANR/knowledge-base . ZH-VI: https://doi.org/10.1007/s11704-023-2542-x . LEA/ZH-EN source: https://github.com/Longmeix/LEA . Jina: https://huggingface.co/jinaai/jina-embeddings-v3 . DeepSeek documentation: https://api-docs.deepseek.com/ . Obtain third-party resources under their actual terms. These URLs do not reconstruct the exact historical standardization, patched model or immutable remote backend. No model downloads or API execution are part of the validated commands. See docs/THIRD_PARTY_RESOURCES.md.
+
+## Licences and contributions
+
+MIT covers the six exact Python paths listed in RIGHTS_AND_SCOPE.md: the original four, the newly approved driver, and the historical MIT function excerpt; CC BY4.0 covers ONLY its four anonymous numerical files. Jiahao Miao2026 is the recorded holder/attribution. The extracted historical rank function reuses existing MIT-licensed code and retains its source attribution. The new driver is original release-adaptation work; the author explicitly approved its MIT licence for this release. The historical function excerpt retains its existing MIT grant. No other file licence is expanded. Six historical execution/report dependencies remain outside this release directory: their named-author/contributor release scope is item-specific, rather than blocked simply because the files are newly assembled. Upstream unlicensed A instructions, graphs, weights, prompts and private embeddings receive no implied licence. Report issues via the repository and do not attach restricted data or credentials.
+
+## Citation
+
+Cite the accompanying FS-LEA manuscript using its actual publication details when available. LEA: Long et al.,2026, https://doi.org/10.1016/j.neunet.2025.108139 . DOREMUS: Lisena et al.,2018, https://doi.org/10.1515/bfp-2018-0023 . Jina-v3: Sturua et al.,2024, https://doi.org/10.48550/arXiv.2409.10173 . No archive DOI or GitHub Release is asserted.

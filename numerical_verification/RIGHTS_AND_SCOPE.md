@@ -1,8 +1,5 @@
-# Rights and scope
+# Numerical file rights
 
-A: Author-written numerical checking code, documentation, configuration records and anonymous numerical derivatives are local sharing candidates; explicit author/institution redistribution approval and licence are not established merely by this classification.
-B: Actual graph profiles, instantiated prompts/responses, standardized data, author-provided ZH-EN embeddings and legacy source excerpts require source/permission checks; none are included.
-C: Jina weights and third-party model/code resources must be acquired from their official sources under applicable terms; no weight or upstream implementation is redistributed here.
-Excluded: credentials, private identity map, raw API logs, payment/account information, private data, model checkpoints and full score matrices.
+Existing confirmed grant: Jiahao Miao,2026. Two checkers and two historical method-core files, exactly as listed at ../RIGHTS_AND_SCOPE.md, have MIT licences; four listed anonymous numerical-result files have CC BY4.0. These grants are already confirmed and not pending. Documentation/configuration/other checksums have no blanket new grant. New release-adapter licence status is specified at the root, without extending old file-level licences automatically.
 
-This directory is not an end-to-end reproduction bundle or an anonymized manuscript submission. The numerical Q/T records are pseudonymized; no map back to original entities is provided. This is a faithful format derivative, not a new experiment.
+Real profiles, prompts/responses, standardized inputs, privately supplied embeddings, model weights and real entity mappings are not included or licensed by those grants. Saved-rank verification is not end-to-end reproduction. No editor-approved access exception is asserted.

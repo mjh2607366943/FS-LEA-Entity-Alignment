@@ -1,18 +1,5 @@
-# Reproducibility levels and schemas
+# Reproducibility status
 
-| Level | Workflow | Status | What can be checked here |
-|---|---|---|---|
-| 1 | Saved ranks → metrics | PASS | All 24 runs, 4,008 rows, Hits@1/5/10 and MRR; group means/sample SD |
-| 2 | Saved embeddings → SVD/ranks/metrics | PARTIAL | Internal validation exists; embeddings and a self-contained executable retrieval package are not included |
-| 3 | Saved descriptions → encoder/ranks/metrics | UNAVAILABLE | Requires permission-cleared descriptions, exact encoder resources and an executable pipeline |
-| 4 | Raw profiles → prompts/LLM/encoder/retrieval | UNAVAILABLE | Requires upstream inputs, prompt dependencies, provider access and cleared outputs |
+L1: two saved-rank metric checkers passed. L2: all24 original embedding sets replayed internally;4008 correct-target ranks and Top1 matched, and per-run metric differences were zero. The maximum absolute difference7.152557373046875e-7 is ONLY for correct-target scores, not every similarity entry. Real embeddings/order inputs are unshared; external L2 remains PARTIAL and L3/L4 UNAVAILABLE. Previous validation records are retained; this closeout did not rerun retrieval. This source tree differs from baseline commit b6ccb9cedf4f0d0ecdef442ef632e647c1a40ba0; see the current file manifest.
 
-PARTIAL is not a runnable public workflow. A source listing does not establish functional reproduction. Level 1 tests only saved arithmetic results, not generation, semantic accuracy or ranking correctness from embeddings. No new hypothesis tests or confidence intervals are computed.
-
-## Inputs and outputs
-
-The rank CSV columns are `run_id,query_id,gold_target_id,gold_rank`. Q/T identifiers are opaque and consistent across runs; no original-ID reverse mapping is supplied. Gold ranks are integers in 1..167. These already saved evaluation labels are deliberately included for arithmetic verification; no raw test_links are opened.
-
-S1 contains one row per completed run; S2 contains group summaries. Metrics are percentages on a 0–100 scale. A/B have three generation runs each; C/D each have three support selections × three generation runs. Support-selection seeds are not LLM generation seeds. Config records preserve the historical settings; referenced prompt files are not present and are not an executable promise.
-
-The primary verifier outputs a PASS JSON, optionally to a caller-selected path. The independent verifier prints its own report. Both use Python 3.10+ standard library, no additional dependencies (see numerical_verification/requirements-verification.txt). Outputs must be written outside the frozen payload to preserve its exact inventory.
+See README for exact validated command patterns and required input schema. Placeholder paths are examples, not executed commands. A de-identified embedding candidate has been verified internally but is not included or cleared for redistribution. Original target ID Unicode order was used for the internal replay.
